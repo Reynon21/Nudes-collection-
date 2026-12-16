@@ -1,98 +1,49 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#09060f">
-<title>NUDES COLLECTIONS</title>
-<style>
-:root{--bg:#09060f;--panel:#15101e;--panel2:#20172b;--line:#352442;--purple:#a855f7;--pink:#d946ef;--text:#f8f2ff;--muted:#b4a5c1}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit;border:0}
-header{height:64px;position:sticky;top:0;z-index:10;background:#0d0915f2;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100% - 1160px)/2))}
-.logo{font-weight:900;letter-spacing:1.3px;color:#d9a8ff;font-size:18px}.logo small{display:block;color:var(--muted);font-size:9px;letter-spacing:3px}.top-actions{display:flex;gap:8px}.iconbtn,.soft{background:#281b36;border-radius:10px;padding:9px 12px}
-.wrap{max-width:1160px;margin:22px auto;padding:0 14px;display:grid;grid-template-columns:220px minmax(0,1fr) 240px;gap:18px}
-.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px}.sidebar{height:max-content;padding:12px;position:sticky;top:78px}.mini{display:flex;align-items:center;gap:10px;padding:8px 7px 15px;border-bottom:1px solid var(--line);margin-bottom:8px}.avatar{width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#9333ea,#db4bd4);font-weight:800}.nav{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:transparent;color:var(--muted);padding:12px;border-radius:10px;margin:2px 0}.nav.active,.nav:hover{background:#2b1a3b;color:white}.nav span:first-child{width:23px;text-align:center;font-size:18px}
-main{min-width:0}.heading{font-size:21px;margin:0 0 13px}.stories{display:flex;gap:13px;overflow:auto;padding:13px;margin-bottom:14px}.story{min-width:66px;text-align:center;color:var(--muted);font-size:12px}.ring{height:57px;width:57px;padding:3px;border-radius:50%;margin:0 auto 6px;background:linear-gradient(135deg,#c084fc,#ec4899)}.ring div{height:100%;border:2px solid var(--panel);border-radius:50%;display:grid;place-items:center;background:#24182f;font-size:21px}
-.composer{padding:14px;margin-bottom:14px}.compose-top{display:flex;align-items:center;gap:10px;margin-bottom:11px}.composer textarea{width:100%;min-height:75px;resize:vertical;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);padding:12px;outline:none}.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}.primary{background:linear-gradient(100deg,#9333ea,#c026d3);border-radius:10px;padding:9px 16px;font-weight:750}.post{padding:15px;margin-bottom:14px}.posthead{display:flex;align-items:center;gap:10px}.posthead small,.muted,.hint{color:var(--muted)}.posttext{white-space:pre-wrap;margin:13px 0}.postimg{width:100%;max-height:480px;object-fit:contain;background:#09060f;border-radius:12px}.reactions{display:flex;gap:7px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.react{background:#281b36;border-radius:20px;padding:6px 11px}.react.selected{outline:1px solid #c084fc;background:#45265e}.commentbox{display:flex;gap:7px;margin-top:10px}.commentbox input,.field{min-width:0;flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px;color:var(--text)}.comments{font-size:13px;color:#ddd0e9;margin-top:8px}.right{padding:15px;height:max-content}.right h3{margin:0 0 12px}.friend{display:flex;align-items:center;gap:9px;margin:12px 0}.friend .avatar{width:34px;height:34px}.friend button{margin-left:auto}.cover{height:150px;border-radius:15px;background:radial-gradient(circle at 75% 25%,#b65cff99,transparent 34%),linear-gradient(120deg,#251036,#100b18 60%,#51206a);position:relative;margin-bottom:48px}.cover .avatar{position:absolute;bottom:-32px;left:18px;width:70px;height:70px;border:4px solid var(--panel)}.profileinfo{padding:0 18px 17px}.profileinfo h2{margin:0}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.tile{aspect-ratio:1;border-radius:10px;background:linear-gradient(135deg,#39214e,#17101f);display:grid;place-items:center;overflow:hidden;font-size:28px}.tile img{width:100%;height:100%;object-fit:cover}.hidden{display:none!important}.field{display:block;width:100%;margin:8px 0}.sectioncard{padding:16px}.notice{font-size:12px;color:var(--muted);margin-top:10px}.request{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
-@media(max-width:850px){.wrap{grid-template-columns:1fr;margin:12px auto}.sidebar{position:static;display:flex;overflow:auto;gap:3px;padding:7px}.mini,.right{display:none}.nav{width:auto;white-space:nowrap;margin:0;padding:10px}.nav span:first-child{width:auto}header{padding:0 12px}}
+name: Build APK
 
-.profile-card{overflow:hidden}.profile-card .cover{height:190px;margin:0;border-radius:0;position:relative;background:radial-gradient(circle at 75% 25%,#b65cff99,transparent 34%),linear-gradient(120deg,#251036,#100b18 60%,#51206a);background-size:cover;background-position:center}
-.profile-main{display:flex;gap:16px;align-items:flex-end;padding:0 20px;margin-top:-42px;position:relative}
-.profile-large{width:104px;height:104px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#9333ea,#db4bd4);border:5px solid var(--panel);display:block}
-.profile-details{padding:0 0 4px;min-width:0}.profile-details h2{margin:0;font-size:23px}.profile-details p{margin:4px 0 8px}
-.profile-stats{display:flex;gap:22px}.profile-stats span{display:flex;gap:5px;align-items:baseline}.profile-stats small{color:var(--muted);font-size:11px}
-.profile-buttons{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px 18px;margin-top:8px;border-top:1px solid var(--line)}
-.upload-label{display:inline-flex;align-items:center;cursor:pointer}
-.profile-tabs{display:flex;gap:22px;padding:13px 5px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}.profile-tabs .tab-active{color:#d8a7ff;border-bottom:2px solid var(--purple);padding-bottom:8px;margin-bottom:-14px}
-#myPhotos:empty:after{content:"No photos posted yet.";color:var(--muted);font-size:13px;grid-column:1/-1;padding:15px}
-@media(max-width:520px){.profile-card .cover{height:145px}.profile-main{align-items:center;gap:12px;padding:0 13px;margin-top:-34px}.profile-large{width:82px;height:82px}.profile-details h2{font-size:19px}.profile-stats{gap:12px}.profile-buttons{padding:13px;gap:6px}.profile-buttons .soft{font-size:12px;padding:8px}}
-</style>
-</head>
-<body>
-<header><div class="logo">NUDES COLLECTIONS<small>YOUR SOCIAL SPACE</small></div><div class="top-actions"><button class="iconbtn" id="homeBtn" title="Home">⌂</button><button class="iconbtn" id="settingsBtn" title="Settings">⚙</button></div></header>
-<div class="wrap">
-<aside class="panel sidebar">
- <div class="mini"><img class="avatar" id="miniAvatar" alt="Profile picture" style="object-fit:cover" src=""><div><b id="miniName">Your Profile</b><div class="muted">Your account</div></div></div>
- <button class="nav active" data-page="feed"><span>⌂</span> News Feed</button>
- <button class="nav" data-page="profile"><span>◉</span> My Profile</button>
- <button class="nav" data-page="collections"><span>▦</span> Collections</button>
- <button class="nav" data-page="friends"><span>♧</span> Add Friends</button>
- <button class="nav" data-page="requests"><span>✉</span> Friend Requests <span id="requestCount"></span></button>
- <button class="nav" data-page="settings"><span>⚙</span> Settings</button>
- <button class="nav" id="logout"><span>↪</span> Logout</button>
-</aside>
-<main>
-<section id="feedPage"><h1 class="heading">News Feed</h1>
- <div class="panel stories" id="stories"><div class="story"><div class="ring"><div>＋</div></div>Add Story</div></div>
- <div class="card composer"><div class="compose-top"><div class="avatar" id="composeAvatar">Y</div><b>What's on your mind?</b></div>
- <textarea id="postText" placeholder="Share a moment with your friends..."></textarea>
- <div class="actions"><label class="soft">＋ Photo <input id="postFile" type="file" accept="image/*" hidden></label><span class="muted" id="fileLabel">No photo selected</span><button class="primary" id="publish">Post</button></div>
- <p class="notice">Keep this space respectful. Explicit sexual images and content are not allowed.</p></div>
- <div id="posts"></div>
-</section>
-<section id="profilePage" class="hidden">
- <h1 class="heading">My Profile</h1>
- <div class="card profile-card">
-  <div class="cover" id="cover"></div>
-  <div class="profile-main">
-   <img class="profile-large" id="profileAvatar" alt="Profile picture" src="">
-   <div class="profile-details"><h2 id="profileName">Your Name</h2><p class="muted" id="bioText">Welcome to my profile.</p>
-    <div class="profile-stats"><span><b id="postCount">0</b><small>Posts</small></span><span><b id="friendCount">0</b><small>Friends</small></span><span><b id="photoCount">0</b><small>Photos</small></span></div>
-   </div>
-  </div>
-  <div class="profile-buttons"><button class="soft" id="editProfile">Edit profile</button><label class="soft upload-label">Change profile photo<input type="file" id="profileFile" accept="image/*" hidden></label><label class="soft upload-label">Change cover photo<input type="file" id="coverFile" accept="image/*" hidden></label></div>
- </div>
- <div class="profile-tabs"><span class="tab-active">Photos</span><span>Posts</span><span>About</span></div>
- <h2 class="heading" style="margin-top:18px">My Photos</h2><div class="tiles" id="myPhotos"><p class="muted">Your posted photos will appear here.</p></div>
-</section>
-<section id="collectionsPage" class="hidden"><h1 class="heading">My Collections</h1><div class="card sectioncard"><div class="actions"><b id="collectionTitle">Favorite Moments</b><button class="soft" id="renameCollection">Edit name</button></div><p class="muted">Your saved photo collections.</p><div class="tiles" id="collectionTiles"><div class="tile">🌄</div><div class="tile">🌷</div><div class="tile">🌌</div></div></div></section>
-<section id="friendsPage" class="hidden"><h1 class="heading">Add Friends</h1><div class="card sectioncard"><p class="muted">People you may know</p><div id="suggestions"></div></div></section>
-<section id="requestsPage" class="hidden"><h1 class="heading">Friend Requests</h1><div class="card sectioncard" id="requestsList"><p class="muted">No new friend requests.</p></div></section>
-<section id="settingsPage" class="hidden"><h1 class="heading">Settings</h1><div class="card sectioncard"><b>Account Information</b><p class="muted">Profile name: <span id="settingsName">Your Name</span></p><button class="soft" id="settingsEdit">Edit profile</button><hr style="border-color:var(--line);margin:18px 0"><b>Privacy & safety</b><p class="muted">Do not post private information. Only share images you have permission to share.</p><hr style="border-color:var(--line);margin:18px 0"><b>Data</b><p class="muted">This version saves data in this browser on this device only. There is no account login or cloud sync.</p><button class="soft" id="clearData">Clear local app data</button></div></section>
-</main>
-<aside class="panel right"><h3>People you may know</h3><div id="sideSuggestions"></div><p class="notice">Local-only website: posts, profile changes and friend requests stay in this browser.</p></aside>
-</div>
-<script>
-const $=id=>document.getElementById(id);
-const KEY='nudesCollectionsLocalV1';
-let state=JSON.parse(localStorage.getItem(KEY)||'null')||{name:'Your Name',bio:'Welcome to my profile.',avatar:'',posts:[],requests:[],sent:[],friends:[],collection:'Favorite Moments',cover:'',stories:[]};
-let pendingPhoto='',pendingCover='';
-function save(){localStorage.setItem(KEY,JSON.stringify(state))}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function initials(){return (state.name.trim()[0]||'Y').toUpperCase()}
-function updateProfile(){['miniName','profileName','settingsName'].forEach(id=>$(id).textContent=state.name);$('miniAvatar').src=state.avatar||'';$('profileAvatar').src=state.avatar||'';$('postCount').textContent=state.posts.length;$('friendCount').textContent=state.friends.length;$('photoCount').textContent=state.posts.filter(p=>p.image).length;$('miniAvatar').style.background=state.avatar?'transparent':'';$('profileAvatar').style.background=state.avatar?'transparent':'';$('composeAvatar').textContent=initials();$('bioText').textContent=state.bio;$('collectionTitle').textContent=state.collection;$('cover').style.background=state.cover?`center/cover no-repeat url("${state.cover}")` :''; $('requestCount').textContent=state.requests.length?`(${state.requests.length})`:''}
-function showPage(p){['feed','profile','collections','friends','requests','settings'].forEach(x=>$(x+'Page').classList.toggle('hidden',x!==p));document.querySelectorAll('.nav[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));}
-document.querySelectorAll('.nav[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));$('homeBtn').onclick=()=>showPage('feed');$('settingsBtn').onclick=()=>showPage('settings');
-function renderPosts(){const root=$('posts');root.innerHTML='';state.posts.forEach(post=>{const el=document.createElement('article');el.className='card post';el.innerHTML=`<div class="posthead"><div class="avatar">${esc(initials())}</div><div><b>${esc(state.name)}</b><br><small>${esc(post.date)}</small></div></div>${post.text?`<p class="posttext">${esc(post.text)}</p>`:''}${post.image?`<img class="postimg" src="${post.image}" alt="Post image">`:''}<div class="reactions">${['💜','🤤','😋','👍'].map((r,i)=>`<button class="react ${post.mine===r?'selected':''}" data-react="${i}" data-id="${post.id}">${r} ${post.counts?.[i]||0}</button>`).join('')}</div><div class="comments">${(post.comments||[]).map(c=>`<p><b>${esc(c.name)}:</b> ${esc(c.text)}</p>`).join('')}</div><div class="commentbox"><input placeholder="Write a comment…" data-comment="${post.id}"><button class="soft" data-send="${post.id}">Send</button></div>`;root.append(el)});root.querySelectorAll('[data-react]').forEach(b=>b.onclick=()=>{const p=state.posts.find(x=>x.id===b.dataset.id);const i=+b.dataset.react;p.counts=p.counts||[0,0,0,0];p.counts[i]++;p.mine=['💜','🤤','😋','👍'][i];save();renderPosts()});root.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{const inp=root.querySelector(`[data-comment="${b.dataset.send}"]`);if(!inp.value.trim())return;const p=state.posts.find(x=>x.id===b.dataset.send);p.comments=p.comments||[];p.comments.push({name:state.name,text:inp.value.trim()});save();renderPosts()})}
-$('postFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>3*1024*1024){alert('Choose an image smaller than 3 MB.');e.target.value='';return}const r=new FileReader();r.onload=()=>{pendingPhoto=r.result;$('fileLabel').textContent=f.name};r.readAsDataURL(f)};
-$('publish').onclick=()=>{const text=$('postText').value.trim();if(!text&&!pendingPhoto)return alert('Write a post or choose a photo.');state.posts.unshift({id:crypto.randomUUID(),text,image:pendingPhoto,date:new Date().toLocaleString(),counts:[0,0,0,0],comments:[]});save();$('postText').value='';$('postFile').value='';$('fileLabel').textContent='No photo selected';pendingPhoto='';renderPosts()};
-$('editProfile').onclick=$('settingsEdit').onclick=()=>{const n=prompt('Profile name:',state.name);if(n===null)return;const bio=prompt('Short bio:',state.bio);if(n.trim())state.name=n.trim();if(bio!==null)state.bio=bio.trim();save();updateProfile();renderPosts()};
-$('renameCollection').onclick=()=>{const n=prompt('Collection name:',state.collection);if(n&&n.trim()){state.collection=n.trim();save();updateProfile()}};
-$('profileFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('Please choose an image file.');if(f.size>3*1024*1024){alert('Choose an image smaller than 3 MB.');e.target.value='';return}const r=new FileReader();r.onload=()=>{state.avatar=r.result;save();updateProfile()};r.readAsDataURL(f)};
-$('coverFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>3*1024*1024)return alert('Choose an image smaller than 3 MB.');const r=new FileReader();r.onload=()=>{state.cover=r.result;save();updateProfile()};r.readAsDataURL(f)};
-const people=[];
-function renderFriends(){const markup=people.filter(n=>!state.friends.includes(n)).map(n=>`<div class="friend"><div class="avatar">${n[0]}</div><b>${n}</b><button class="soft" data-add="${n}">${state.sent.includes(n)?'Request Sent':'Add Friend'}</button></div>`).join('')||'<p class="muted">No people to show yet.</p>';$('suggestions').innerHTML=markup;$('sideSuggestions').innerHTML=markup;document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{if(state.sent.includes(b.dataset.add))return;state.sent.push(b.dataset.add);save();renderFriends()})}
-function renderRequests(){$('requestsList').innerHTML=state.requests.length?state.requests.map((n,i)=>`<div class="request"><b>${esc(n)}</b><span><button class="soft" data-accept="${i}">Accept</button> <button class="soft" data-decline="${i}">Decline</button></span></div>`).join(''):'<p class="muted">No new friend requests.</p>';document.querySelectorAll('[data-accept]').forEach(b=>b.onclick=()=>{state.friends.push(state.requests.splice(+b.dataset.accept,1)[0]);save();renderAll()});document.querySelectorAll('[data-decline]').forEach(b=>b.onclick=()=>{state.requests.splice(+b.dataset.decline,1);save();renderAll()})}
-function renderAll(){updateProfile();renderPosts();renderFriends();renderRequests();const photos=$('myPhotos');photos.innerHTML='';const imgs=state.posts.filter(p=>p.image);if(!imgs.length){photos.innerHTML='<p class="muted">Your posted photos will appear here.</p>'}else{imgs.forEach(p=>{const tile=document.createElement('div');tile.className='tile';const img=document.createElement('img');img.src=p.image;img.alt='Your posted photo';tile.append(img);photos.append(tile)})}}$('logout').onclick=()=>{alert('There is no sign-in session to log out of. You can close this page or clear local app data in Settings.');showPage('feed')};$('clearData').onclick=()=>{if(confirm('Delete all locally saved app data from this browser?')){localStorage.removeItem(KEY);location.reload()}};renderAll();
-</script>
-</body></html>
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Capacitor and App Icon
+        run: |
+          if [ ! -d www ]; then
+            mkdir -p www
+            if [ -f index.html ]; then cp index.html www/index.html; fi
+          fi
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/assets
+          npx cap init "NDS Collection" "com.ndscollection.app" --web-dir www
+          npx cap add android
+          sudo apt-get update && sudo apt-get install -y imagemagick
+          mkdir -p assets
+          convert icon.jpg -resize 1024x1024! assets/icon.png
+          npx capacitor-assets generate --android
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NDS-Collection-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
