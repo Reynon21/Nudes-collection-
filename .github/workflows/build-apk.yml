@@ -167,6 +167,7 @@ jobs:
 
           MAIN_ACT="android/app/src/main/java/com/ndscollection/app/MainActivity.java"
           sed -i 's/public class MainActivity extends BridgeActivity {}/public class MainActivity extends BridgeActivity {\n    @Override\n    public void onCreate(android.os.Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        new UpdateManager(this).checkForUpdate();\n    }\n}/g' "$MAIN_ACT"
+     
       - name: Upload Signed APK
         uses: actions/upload-artifact@v4
         with:
