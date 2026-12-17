@@ -33,16 +33,16 @@ main{min-width:0}.heading{font-size:21px;margin:0 0 13px}
 .ring div{height:100%;border:2px solid var(--panel);border-radius:50%;display:grid;place-items:center;background:#24182f;font-size:21px;overflow:hidden}
 .ring img{width:100%;height:100%;object-fit:cover}
 
-/* Story Viewer Modal */
+/* Story & Lightbox Modal */
 .story-modal{position:fixed;inset:0;background:rgba(5,3,10,.92);z-index:100;display:grid;place-items:center;padding:16px}
 .story-viewer{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative;text-align:center}
 .story-viewer img{width:100%;max-height:70vh;object-fit:contain;background:#000;display:block}
 .story-viewer-head{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid var(--line)}
 .story-viewer-cap{padding:12px 15px;font-size:14px}
 
-.composer{padding:14px;margin-bottom:14px}.compose-top{display:flex;align-items:center;gap:10px;margin-bottom:11px}.composer textarea{width:100%;min-height:75px;resize:vertical;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);padding:12px;outline:none}.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}.primary{background:linear-gradient(100deg,#9333ea,#c026d3);border-radius:10px;padding:9px 16px;font-weight:750}.post{padding:15px;margin-bottom:14px}.posthead{display:flex;align-items:center;gap:10px}.posthead small,.muted,.hint{color:var(--muted)}.posttext{white-space:pre-wrap;margin:13px 0}.postimg{width:100%;max-height:480px;object-fit:contain;background:#09060f;border-radius:12px}
+.composer{padding:14px;margin-bottom:14px}.compose-top{display:flex;align-items:center;gap:10px;margin-bottom:11px}.composer textarea{width:100%;min-height:75px;resize:vertical;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);padding:12px;outline:none}.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px}.primary{background:linear-gradient(100deg,#9333ea,#c026d3);border-radius:10px;padding:9px 16px;font-weight:750}.post{padding:15px;margin-bottom:14px}.posthead{display:flex;align-items:center;gap:10px}.posthead small,.muted,.hint{color:var(--muted)}.posttext{white-space:pre-wrap;margin:13px 0}.postimg{width:100%;max-height:480px;object-fit:contain;background:#09060f;border-radius:12px;cursor:pointer}
 .post-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:8px}
-.post-grid img{width:100%;max-height:340px;object-fit:cover;border-radius:10px;background:#09060f}
+.post-grid img{width:100%;max-height:340px;object-fit:cover;border-radius:10px;background:#09060f;cursor:pointer}
 
 .reactions{display:flex;gap:7px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.react{background:#281b36;border-radius:20px;padding:6px 11px}.react.selected{outline:1px solid #c084fc;background:#45265e}
 .comment-toggle{margin-left:auto;background:#281b36;border-radius:20px;padding:6px 12px;font-size:13px}
@@ -50,10 +50,22 @@ main{min-width:0}.heading{font-size:21px;margin:0 0 13px}
 .commentbox{display:flex;gap:7px;margin-top:8px}.commentbox input,.field{min-width:0;flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px;color:var(--text)}.comments{font-size:13px;color:#ddd0e9}.comments p{margin:6px 0;background:#1d1429;padding:8px 10px;border-radius:9px}
 .right{padding:15px;height:max-content}.right h3{margin:0 0 12px}.friend{display:flex;align-items:center;gap:9px;margin:12px 0}.friend .avatar{width:34px;height:34px}.friend button{margin-left:auto}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
-.tile{aspect-ratio:1;border-radius:10px;background:linear-gradient(135deg,#39214e,#17101f);display:grid;place-items:center;overflow:hidden;font-size:28px;position:relative}
+.tile{aspect-ratio:1;border-radius:10px;background:linear-gradient(135deg,#39214e,#17101f);display:grid;place-items:center;overflow:hidden;font-size:28px;position:relative;cursor:pointer}
 .tile img{width:100%;height:100%;object-fit:cover}
-.tile .del-btn{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.72);color:#ff8fa3;border-radius:50%;width:24px;height:24px;font-size:12px;display:grid;place-items:center}
+.tile .del-btn{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.78);color:#ff8fa3;border-radius:50%;width:24px;height:24px;font-size:12px;display:grid;place-items:center}
 .hidden{display:none!important}.field{display:block;width:100%;margin:8px 0}.sectioncard{padding:16px}.notice{font-size:12px;color:var(--muted);margin-top:10px}.request{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+
+/* Folder Design for Collections */
+.folders-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:14px}
+.folder-card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:10px;cursor:pointer;transition:transform .15s}
+.folder-card:active{transform:scale(.98)}
+.folder-tab{width:46%;height:9px;background:linear-gradient(100deg,#9333ea,#d946ef);border-radius:6px 6px 0 0;margin-bottom:-2px}
+.folder-cover{height:110px;background:#130d1c;border-radius:10px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:8px}
+.folder-cover img{width:100%;height:100%;object-fit:cover}
+.folder-empty{grid-column:span 2;display:grid;place-items:center;font-size:32px;color:var(--muted)}
+.folder-title{font-weight:750;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.folder-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.danger-btn{background:#3a1625;color:#ff8fa3;border-radius:10px;padding:9px 12px}
 
 /* Chat Styles */
 .chat-box{height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--panel2);border-radius:12px;border:1px solid var(--line);margin-bottom:10px}
@@ -93,14 +105,14 @@ main{min-width:0}.heading{font-size:21px;margin:0 0 13px}
  </div>
 </div>
 
-<!-- Story Viewer Modal -->
+<!-- Story / Image Lightbox Modal -->
 <div id="storyModal" class="story-modal hidden">
  <div class="story-viewer">
   <div class="story-viewer-head">
-   <b id="storyModalAuthor">Story</b>
+   <b id="storyModalAuthor">Photo</b>
    <button class="soft" id="closeStoryModal">✕</button>
   </div>
-  <img id="storyModalImg" src="" alt="Story">
+  <img id="storyModalImg" src="" alt="Preview">
   <div class="story-viewer-cap" id="storyModalCap"></div>
  </div>
 </div>
@@ -121,7 +133,7 @@ main{min-width:0}.heading{font-size:21px;margin:0 0 13px}
  <button class="nav active" data-page="feed"><span>⌂</span> News Feed</button>
  <button class="nav" data-page="chat"><span>💬</span> Live Chat</button>
  <button class="nav" data-page="profile"><span>◉</span> My Profile</button>
- <button class="nav" data-page="collections"><span>▦</span> Collections</button>
+ <button class="nav" data-page="collections"><span>📁</span> Collections</button>
  <button class="nav" data-page="friends"><span>♧</span> Add Friends</button>
  <button class="nav" data-page="requests"><span>✉</span> Friend Requests <span id="requestCount"></span></button>
  <button class="nav" data-page="settings"><span>⚙</span> Settings</button>
@@ -178,31 +190,51 @@ main{min-width:0}.heading{font-size:21px;margin:0 0 13px}
 
 <section id="collectionsPage" class="hidden">
  <h1 class="heading">My Collections</h1>
- <div class="card sectioncard">
-  <div class="actions">
-   <b id="collectionTitle">Favorite Moments</b>
+
+ <!-- Folder List View -->
+ <div class="card sectioncard" id="folderListView">
+  <div class="actions" style="margin-top:0">
+   <div>
+    <b>Photo Folders</b>
+    <div class="muted" style="font-size:12px">Auto-saved permanently on your device (<span id="totalFoldersCount">0</span> folders)</div>
+   </div>
+   <button class="primary" id="newFolderBtn">＋ New Folder</button>
+  </div>
+  <div class="folders-grid" id="foldersGrid"></div>
+ </div>
+
+ <!-- Inside Folder View -->
+ <div class="card sectioncard hidden" id="folderDetailView">
+  <div class="actions" style="margin-top:0;margin-bottom:12px">
+   <button class="soft" id="backToFoldersBtn">← Back to Folders</button>
    <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <label class="primary upload-label">＋ Add Photos <input type="file" id="collectionFile" accept="image/*" multiple hidden></label>
-    <button class="soft" id="renameCollection">Edit name</button>
+    <button class="soft" id="renameFolderBtn">✎ Rename</button>
+    <button class="danger-btn" id="deleteFolderBtn">🗑 Delete Folder</button>
    </div>
   </div>
-  <p class="muted">Your saved photo collections (<span id="collectionCount">0</span> photos).</p>
+  <div class="actions" style="margin-top:0">
+   <div>
+    <h2 id="activeFolderTitle" style="margin:0;font-size:19px">Folder Name</h2>
+    <p class="muted" style="margin:4px 0 0"><span id="activeFolderCount">0</span> photos inside this folder</p>
+   </div>
+   <label class="primary upload-label">＋ Add Pictures <input type="file" id="collectionFile" accept="image/*" multiple hidden></label>
+  </div>
   <div class="tiles" id="collectionTiles"></div>
  </div>
 </section>
 
 <section id="friendsPage" class="hidden"><h1 class="heading">Add Friends</h1><div class="card sectioncard"><p class="muted">People you may know</p><div id="suggestions"></div></div></section>
 <section id="requestsPage" class="hidden"><h1 class="heading">Friend Requests</h1><div class="card sectioncard" id="requestsList"><p class="muted">No new friend requests.</p></div></section>
-<section id="settingsPage" class="hidden"><h1 class="heading">Settings</h1><div class="card sectioncard"><b>Account Information</b><p class="muted">Profile name: <span id="settingsName">Your Name</span></p><button class="soft" id="settingsEdit">Edit profile</button><hr style="border-color:var(--line);margin:18px 0"><b>Privacy & safety</b><p class="muted">Do not post private information. Only share images you have permission to share.</p><hr style="border-color:var(--line);margin:18px 0"><b>Data</b><p class="muted">Posts, stories, and chat sync with Firebase (`log-ina`). Profile & collections stay on this device.</p><button class="soft" id="clearData">Clear local profile data</button></div></section>
+<section id="settingsPage" class="hidden"><h1 class="heading">Settings</h1><div class="card sectioncard"><b>Account Information</b><p class="muted">Profile name: <span id="settingsName">Your Name</span></p><button class="soft" id="settingsEdit">Edit profile</button><hr style="border-color:var(--line);margin:18px 0"><b>Privacy & safety</b><p class="muted">Do not post private information. Only share images you have permission to share.</p><hr style="border-color:var(--line);margin:18px 0"><b>Data</b><p class="muted">Posts, stories, profile & chat sync with Firebase (`log-ina`). Photo folders save safely in IndexedDB on this device.</p><button class="soft" id="clearData">Clear local profile & folder data</button></div></section>
 </main>
-<aside class="panel right"><h3>People you may know</h3><div id="sideSuggestions"></div><p class="notice">Connected to Firebase (`log-ina`): posts, stories, comments, and live chat sync across devices.</p></aside>
+<aside class="panel right"><h3>People you may know</h3><div id="sideSuggestions"></div><p class="notice">Connected to Firebase (`log-ina`): posts, profile, stories, comments, and live chat sync across devices.</p></aside>
 </div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile as fbUpdateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, addDoc, doc, updateDoc, arrayUnion, increment, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, addDoc, doc, setDoc, getDoc, updateDoc, arrayUnion, increment, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDyGGjKRxHatnc8byOvWs41a8gUpkKF_Vk",
@@ -218,39 +250,126 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 const $ = id => document.getElementById(id);
-const KEY = 'nudesCollectionsLocalV1';
-let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {
+
+// --- INDEXEDDB PERSISTENT STORAGE (Para hindi mawala ang profile, cover, bio, at folders) ---
+const IDB_NAME = 'NDSCollectionsVault';
+const IDB_VER = 1;
+let idb;
+
+function openVaultDB() {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(IDB_NAME, IDB_VER);
+    req.onupgradeneeded = e => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('kv')) d.createObjectStore('kv');
+    };
+    req.onsuccess = e => { idb = e.target.result; resolve(idb); };
+    req.onerror = e => reject(e);
+  });
+}
+
+function vaultGet(key) {
+  return new Promise(resolve => {
+    if (!idb) return resolve(null);
+    const tx = idb.transaction('kv', 'readonly');
+    const req = tx.objectStore('kv').get(key);
+    req.onsuccess = () => resolve(req.result ?? null);
+    req.onerror = () => resolve(null);
+  });
+}
+
+function vaultSet(key, val) {
+  return new Promise(resolve => {
+    if (!idb) return resolve();
+    const tx = idb.transaction('kv', 'readwrite');
+    tx.objectStore('kv').put(val, key);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => resolve();
+  });
+}
+
+const LEGACY_KEY = 'nudesCollectionsLocalV1';
+let state = {
   name: 'Your Name',
   bio: 'Edit bio',
   avatar: '',
-  posts: [],
+  cover: '',
   requests: [],
   sent: [],
   friends: [],
-  collection: 'Favorite Moments',
-  collectionPhotos: [],
-  cover: ''
+  folders: []
 };
-if (!Array.isArray(state.collectionPhotos)) state.collectionPhotos = [];
-if (state.bio === 'Welcome to my profile.') state.bio = 'Edit bio';
 
 let pendingPhotos = [];
 let currentUser = null;
+let activeFolderId = null;
 let cloudPosts = [];
 let cloudStories = [];
 let openComments = {};
 
-function save() {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(state));
-  } catch (e) {
-    alert('Storage full sa device. Mag-delete muna ng ilang lumang photos sa Collections.');
+function userVaultKey() {
+  return currentUser ? `vault_${currentUser.uid}` : 'vault_guest';
+}
+
+async function save() {
+  await vaultSet(userVaultKey(), state);
+  if (currentUser) {
+    try {
+      await setDoc(doc(db, 'users', currentUser.uid), {
+        name: state.name,
+        bio: state.bio,
+        avatar: state.avatar || '',
+        cover: state.cover || '',
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    } catch (e) {
+      console.warn('Cloud profile sync skipped:', e.message);
+    }
   }
 }
+
+async function loadUserState() {
+  const savedVault = await vaultGet(userVaultKey());
+  const legacy = JSON.parse(localStorage.getItem(LEGACY_KEY) || 'null');
+
+  if (savedVault) {
+    state = { ...state, ...savedVault };
+  } else if (legacy) {
+    state = { ...state, ...legacy };
+  }
+
+  // Migrate old single collectionPhotos into a Folder automatically
+  if (!Array.isArray(state.folders)) state.folders = [];
+  if (Array.isArray(state.collectionPhotos) && state.collectionPhotos.length > 0) {
+    state.folders.unshift({
+      id: Date.now(),
+      name: state.collection || 'Favorite Moments',
+      photos: [...state.collectionPhotos]
+    });
+    delete state.collectionPhotos;
+  }
+
+  // Pull profile, bio, avatar, cover from Firestore if available
+  if (currentUser) {
+    try {
+      const snap = await getDoc(doc(db, 'users', currentUser.uid));
+      if (snap.exists()) {
+        const d = snap.data();
+        if (d.name) state.name = d.name;
+        if (d.bio) state.bio = d.bio;
+        if (d.avatar && !state.avatar) state.avatar = d.avatar;
+        if (d.cover && !state.cover) state.cover = d.cover;
+      }
+    } catch (e) {
+      console.warn('Could not fetch cloud profile:', e.message);
+    }
+  }
+  await vaultSet(userVaultKey(), state);
+}
+
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 function initials() { return (state.name.trim()[0] || 'Y').toUpperCase(); }
 
-// Auto-compress image para kayang-kaya kahit maramihang upload
 function compressImage(file, maxW = 900, quality = 0.72) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -276,14 +395,29 @@ function compressImage(file, maxW = 900, quality = 0.72) {
   });
 }
 
-// Firebase Auth
-onAuthStateChanged(auth, user => {
+function openLightbox(src, title = 'Photo', caption = '') {
+  $('storyModalAuthor').textContent = title;
+  $('storyModalImg').src = src;
+  $('storyModalCap').textContent = caption;
+  $('storyModal').classList.remove('hidden');
+}
+
+// Boot DB + Firebase Auth
+await openVaultDB();
+
+onAuthStateChanged(auth, async user => {
   currentUser = user;
   $('loginScreen').classList.toggle('hidden', !!user);
   $('mainApp').classList.toggle('hidden', !user);
   if (user) {
-    if (user.displayName) { state.name = user.displayName; save(); }
-    else if (state.name === 'Your Name') { state.name = user.email.split('@')[0]; save(); }
+    await loadUserState();
+    if (user.displayName && state.name === 'Your Name') {
+      state.name = user.displayName;
+      await save();
+    } else if (state.name === 'Your Name' && user.email) {
+      state.name = user.email.split('@')[0];
+      await save();
+    }
     renderAll();
     startListeners();
   }
@@ -306,7 +440,7 @@ $('registerBtn').onclick = async () => {
     const cred = await createUserWithEmailAndPassword(auth, $('loginEmail').value.trim(), $('loginPass').value);
     await fbUpdateProfile(cred.user, { displayName: name });
     state.name = name;
-    save();
+    await save();
     location.reload();
   } catch (e) {
     $('authError').textContent = e.message;
@@ -333,7 +467,6 @@ function updateProfile() {
   $('profileAvatar').style.background = state.avatar ? 'transparent' : '';
   $('composeAvatar').textContent = initials();
   $('bioText').textContent = state.bio || 'Edit bio';
-  $('collectionTitle').textContent = state.collection;
   $('cover').style.background = state.cover ? `center/cover no-repeat url("${state.cover}")` : '';
   $('requestCount').textContent = state.requests.length ? `(${state.requests.length})` : '';
 
@@ -348,48 +481,131 @@ function updateProfile() {
       const img = document.createElement('img');
       img.src = src;
       img.alt = 'Your posted photo';
+      img.onclick = () => openLightbox(src, state.name);
       tile.append(img);
       photos.append(tile);
     });
   }
 }
 
+// --- FOLDER / COLLECTIONS SYSTEM ---
 function renderCollections() {
-  const grid = $('collectionTiles');
-  $('collectionCount').textContent = state.collectionPhotos.length;
+  $('totalFoldersCount').textContent = state.folders.length;
+  const grid = $('foldersGrid');
   grid.innerHTML = '';
-  if (!state.collectionPhotos.length) {
-    grid.innerHTML = '<p class="muted" style="grid-column:1/-1">Wala pang photos sa collection. Pindutin ang "＋ Add Photos" sa itaas para magdagdag.</p>';
-    return;
+
+  if (!state.folders.length) {
+    grid.innerHTML = '<p class="muted" style="grid-column:1/-1;text-align:center;padding:24px 0">Wala pang folder. Pindutin ang "＋ New Folder" para gumawa ng group ng pictures.</p>';
+  } else {
+    state.folders.forEach(folder => {
+      const thumbs = (folder.photos || []).slice(0, 4);
+      const coverHtml = thumbs.length
+        ? thumbs.map(src => `<img src="${src}" alt="">`).join('')
+        : `<div class="folder-empty">📁</div>`;
+      const card = document.createElement('div');
+      card.className = 'folder-card';
+      card.innerHTML = `
+        <div class="folder-tab"></div>
+        <div class="folder-cover">${coverHtml}</div>
+        <div class="folder-title">${esc(folder.name)}</div>
+        <div class="folder-meta">${folder.photos.length} ${folder.photos.length === 1 ? 'photo' : 'photos'}</div>
+      `;
+      card.onclick = () => openFolderDetail(folder.id);
+      grid.append(card);
+    });
   }
-  state.collectionPhotos.forEach((src, idx) => {
-    const tile = document.createElement('div');
-    tile.className = 'tile';
-    tile.innerHTML = `<img src="${src}" alt="Collection photo"><button class="del-btn" data-del-col="${idx}" title="Remove">✕</button>`;
-    grid.append(tile);
-  });
-  grid.querySelectorAll('[data-del-col]').forEach(btn => {
-    btn.onclick = () => {
-      state.collectionPhotos.splice(+btn.dataset.delCol, 1);
-      save();
-      renderCollections();
-    };
-  });
+
+  if (activeFolderId !== null) {
+    const active = state.folders.find(f => f.id === activeFolderId);
+    if (!active) {
+      closeFolderDetail();
+      return;
+    }
+    $('activeFolderTitle').textContent = active.name;
+    $('activeFolderCount').textContent = active.photos.length;
+    const tiles = $('collectionTiles');
+    tiles.innerHTML = '';
+    if (!active.photos.length) {
+      tiles.innerHTML = '<p class="muted" style="grid-column:1/-1">Wala pang picture sa folder na ito. Pindutin ang "＋ Add Pictures" sa itaas.</p>';
+      return;
+    }
+    active.photos.forEach((src, idx) => {
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      tile.innerHTML = `<img src="${src}" alt="Folder photo"><button class="del-btn" data-del-photo="${idx}" title="Remove">✕</button>`;
+      tile.querySelector('img').onclick = () => openLightbox(src, active.name);
+      tile.querySelector('[data-del-photo]').onclick = async e => {
+        e.stopPropagation();
+        active.photos.splice(idx, 1);
+        await save();
+        renderCollections();
+      };
+      tiles.append(tile);
+    });
+  }
 }
 
+function openFolderDetail(id) {
+  activeFolderId = id;
+  $('folderListView').classList.add('hidden');
+  $('folderDetailView').classList.remove('hidden');
+  renderCollections();
+}
+
+function closeFolderDetail() {
+  activeFolderId = null;
+  $('folderDetailView').classList.add('hidden');
+  $('folderListView').classList.remove('hidden');
+  renderCollections();
+}
+
+$('newFolderBtn').onclick = async () => {
+  const name = prompt('Pangalan ng bagong folder:');
+  if (!name || !name.trim()) return;
+  const newFolder = { id: Date.now(), name: name.trim(), photos: [] };
+  state.folders.unshift(newFolder);
+  await save();
+  openFolderDetail(newFolder.id);
+};
+
+$('backToFoldersBtn').onclick = closeFolderDetail;
+
+$('renameFolderBtn').onclick = async () => {
+  const active = state.folders.find(f => f.id === activeFolderId);
+  if (!active) return;
+  const n = prompt('Bagong pangalan ng folder:', active.name);
+  if (n && n.trim()) {
+    active.name = n.trim();
+    await save();
+    renderCollections();
+  }
+};
+
+$('deleteFolderBtn').onclick = async () => {
+  const idx = state.folders.findIndex(f => f.id === activeFolderId);
+  if (idx === -1) return;
+  if (!confirm(`I-delete ang folder na "${state.folders[idx].name}" at lahat ng laman nito?`)) return;
+  state.folders.splice(idx, 1);
+  await save();
+  closeFolderDetail();
+};
+
 $('collectionFile').onchange = async e => {
+  const active = state.folders.find(f => f.id === activeFolderId);
+  if (!active) return;
   const files = Array.from(e.target.files || []);
   if (!files.length) return;
   for (const f of files) {
     if (!f.type.startsWith('image/')) continue;
-    const compressed = await compressImage(f, 800, 0.7);
-    state.collectionPhotos.unshift(compressed);
+    const compressed = await compressImage(f, 900, 0.78);
+    active.photos.unshift(compressed);
   }
-  save();
+  await save();
   renderCollections();
   e.target.value = '';
 };
 
+// --- STORIES ---
 function renderStories() {
   const bar = $('stories');
   bar.innerHTML = `<div class="story" id="addStoryBtn"><div class="ring"><div>＋</div></div><span>Add Story</span></div>`;
@@ -399,12 +615,7 @@ function renderStories() {
     const item = document.createElement('div');
     item.className = 'story';
     item.innerHTML = `<div class="ring"><div><img src="${st.image}" alt="Story"></div></div><span>${esc(st.author || 'User')}</span>`;
-    item.onclick = () => {
-      $('storyModalAuthor').textContent = st.author || 'Story';
-      $('storyModalImg').src = st.image;
-      $('storyModalCap').textContent = st.caption || '';
-      $('storyModal').classList.remove('hidden');
-    };
+    item.onclick = () => openLightbox(st.image, st.author || 'Story', st.caption || '');
     bar.append(item);
   });
 }
@@ -434,6 +645,7 @@ $('storyFile').onchange = async e => {
 function showPage(p) {
   ['feed', 'chat', 'profile', 'collections', 'friends', 'requests', 'settings'].forEach(x => $(x + 'Page').classList.toggle('hidden', x !== p));
   document.querySelectorAll('.nav[data-page]').forEach(b => b.classList.toggle('active', b.dataset.page === p));
+  if (p === 'collections') closeFolderDetail();
 }
 document.querySelectorAll('.nav[data-page]').forEach(b => b.onclick = () => showPage(b.dataset.page));
 $('homeBtn').onclick = () => showPage('feed');
@@ -473,6 +685,9 @@ function renderPosts() {
         <div class="comments">${comments.map(c => `<p><b>${esc(c.name)}:</b> ${esc(c.text)}</p>`).join('')}</div>
         <div class="commentbox"><input placeholder="Write a comment…" data-comment="${post.id}"><button class="soft" data-send="${post.id}">Send</button></div>
       </div>`;
+    el.querySelectorAll('.postimg, .post-grid img').forEach(img => {
+      img.onclick = () => openLightbox(img.src, post.author, post.text || '');
+    });
     root.append(el);
   });
 
@@ -552,7 +767,6 @@ $('publish').onclick = async () => {
   if (!text && !pendingPhotos.length) return alert('Write a post or choose photos.');
   $('publish').disabled = true;
   try {
-    // Kung maraming photos, hahatiin sa batches ng tig-3 para hindi lumagpas sa 1MB limit ng Firestore
     const chunks = [];
     if (pendingPhotos.length === 0) {
       chunks.push([]);
@@ -586,11 +800,11 @@ $('publish').onclick = async () => {
   $('publish').disabled = false;
 };
 
-$('quickEditBio').onclick = () => {
+$('quickEditBio').onclick = async () => {
   const bio = prompt('Ilagay ang bagong Bio mo:', state.bio === 'Edit bio' ? '' : state.bio);
   if (bio !== null) {
     state.bio = bio.trim() || 'Edit bio';
-    save();
+    await save();
     updateProfile();
   }
 };
@@ -604,18 +818,17 @@ $('editProfile').onclick = $('settingsEdit').onclick = async () => {
     if (currentUser) await fbUpdateProfile(currentUser, { displayName: state.name });
   }
   if (bio !== null) state.bio = bio.trim() || 'Edit bio';
-  save();
+  await save();
   updateProfile();
 };
 
-$('renameCollection').onclick = () => { const n = prompt('Collection name:', state.collection); if (n && n.trim()) { state.collection = n.trim(); save(); updateProfile(); } };
-$('profileFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; state.avatar = await compressImage(f, 400, 0.75); save(); updateProfile(); };
-$('coverFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; state.cover = await compressImage(f, 900, 0.75); save(); updateProfile(); };
+$('profileFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; state.avatar = await compressImage(f, 400, 0.72); await save(); updateProfile(); };
+$('coverFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; state.cover = await compressImage(f, 850, 0.72); await save(); updateProfile(); };
 
 const people = [];
-function renderFriends() { const markup = people.filter(n => !state.friends.includes(n)).map(n => `<div class="friend"><div class="avatar">${n[0]}</div><b>${n}</b><button class="soft" data-add="${n}">${state.sent.includes(n) ? 'Request Sent' : 'Add Friend'}</button></div>`).join('') || '<p class="muted">No people to show yet.</p>'; $('suggestions').innerHTML = markup; $('sideSuggestions').innerHTML = markup; document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => { if (state.sent.includes(b.dataset.add)) return; state.sent.push(b.dataset.add); save(); renderFriends(); }); }
-function renderRequests() { $('requestsList').innerHTML = state.requests.length ? state.requests.map((n, i) => `<div class="request"><b>${esc(n)}</b><span><button class="soft" data-accept="${i}">Accept</button> <button class="soft" data-decline="${i}">Decline</button></span></div>`).join('') : '<p class="muted">No new friend requests.</p>'; document.querySelectorAll('[data-accept]').forEach(b => b.onclick = () => { state.friends.push(state.requests.splice(+b.dataset.accept, 1)[0]); save(); renderAll(); }); document.querySelectorAll('[data-decline]').forEach(b => b.onclick = () => { state.requests.splice(+b.dataset.decline, 1); save(); renderAll(); }); }
+function renderFriends() { const markup = people.filter(n => !state.friends.includes(n)).map(n => `<div class="friend"><div class="avatar">${n[0]}</div><b>${n}</b><button class="soft" data-add="${n}">${state.sent.includes(n) ? 'Request Sent' : 'Add Friend'}</button></div>`).join('') || '<p class="muted">No people to show yet.</p>'; $('suggestions').innerHTML = markup; $('sideSuggestions').innerHTML = markup; document.querySelectorAll('[data-add]').forEach(b => b.onclick = async () => { if (state.sent.includes(b.dataset.add)) return; state.sent.push(b.dataset.add); await save(); renderFriends(); }); }
+function renderRequests() { $('requestsList').innerHTML = state.requests.length ? state.requests.map((n, i) => `<div class="request"><b>${esc(n)}</b><span><button class="soft" data-accept="${i}">Accept</button> <button class="soft" data-decline="${i}">Decline</button></span></div>`).join('') : '<p class="muted">No new friend requests.</p>'; document.querySelectorAll('[data-accept]').forEach(b => b.onclick = async () => { state.friends.push(state.requests.splice(+b.dataset.accept, 1)[0]); await save(); renderAll(); }); document.querySelectorAll('[data-decline]').forEach(b => b.onclick = async () => { state.requests.splice(+b.dataset.decline, 1); await save(); renderAll(); }); }
 function renderAll() { updateProfile(); renderCollections(); renderStories(); renderFriends(); renderRequests(); }
-$('clearData').onclick = () => { if (confirm('Delete all locally saved profile & collection data?')) { localStorage.removeItem(KEY); location.reload(); } };
+$('clearData').onclick = async () => { if (confirm('Delete all locally saved profile & folder data?')) { localStorage.removeItem(LEGACY_KEY); await vaultSet(userVaultKey(), null); location.reload(); } };
 </script>
 </body></html>
