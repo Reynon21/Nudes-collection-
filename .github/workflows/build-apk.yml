@@ -168,7 +168,7 @@ jobs:
           MAIN_ACT="android/app/src/main/java/com/ndscollection/app/MainActivity.java"
           sed -i 's/public class MainActivity extends BridgeActivity {}/public class MainActivity extends BridgeActivity {\n    @Override\n    public void onCreate(android.os.Bundle savedInstanceState) {\n        super.onCreate(savedInstanceState);\n        new UpdateManager(this).checkForUpdate();\n    }\n}/g' "$MAIN_ACT"
 
-            - name: Build and Sign Release APK
+      - name: Build and Sign Release APK
         run: |
           keytool -genkey -v -keystore "$GITHUB_WORKSPACE/android/app/release.keystore" -alias ndskey -keyalg RSA -keysize 2048 -validity 10000 -storepass ndspass123 -keypass ndspass123 -dname "CN=NDSCollection, OU=App, O=NDS, L=Manila, ST=NCR, C=PH"
           cd android
