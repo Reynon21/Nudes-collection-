@@ -1,0 +1,9 @@
+{
+  "appId": "com.reynon.ndscollection",
+  "appName": "NDS Collection",
+  "webDir": "www",
+  "server": {
+    "url": "https://reynon21.github.io/Nudes-collection-/",
+    "cleartext": true
+  }
+}
