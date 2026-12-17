@@ -1,0 +1,16 @@
+name: Generate Keystore
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create Keystore and Print Base64
+        run: |
+          keytool -genkey -v -keystore release.keystore -alias ndskey -keyalg RSA -keysize 2048 -validity 10000 -storepass ndspass123 -keypass ndspass123 -dname "CN=NDSCollection, OU=App, O=NDS, L=Manila, ST=NCR, C=PH"
+          echo "=== COPY EVERYTHING BELOW THIS LINE ==="
+          base64 -w 0 release.keystore
+          echo ""
+          echo "=== COPY EVERYTHING ABOVE THIS LINE ==="
