@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09060f">
 <title>NDS COLLECTIONS</title>
 
@@ -15,14 +15,14 @@
   --text:#fff;
   --muted:#aaa0b5;
 }
-* { box-sizing:border-box; }
+* {box-sizing:border-box}
 body {
   margin:0;
   background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
 }
-button,input { font:inherit; }
+button,input {font:inherit}
 button {
   border:0;
   cursor:pointer;
@@ -50,17 +50,17 @@ header {
   align-items:center;
   gap:10px;
 }
-header h2 { margin:0;color:var(--pink); }
-main { max-width:1000px;margin:auto;padding:20px; }
+header h2 {margin:0;color:var(--pink)}
+main {max-width:1000px;margin:auto;padding:20px}
 .panel {
   background:var(--panel);
   padding:20px;
   border-radius:15px;
   margin-bottom:18px;
 }
-.hidden { display:none!important; }
-.muted { color:var(--muted); }
-.actions { display:flex;gap:8px;flex-wrap:wrap; }
+.hidden {display:none!important}
+.muted {color:var(--muted)}
+.actions {display:flex;gap:8px;flex-wrap:wrap}
 .grid {
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
@@ -73,7 +73,7 @@ main { max-width:1000px;margin:auto;padding:20px; }
   cursor:pointer;
   overflow:hidden;
 }
-.folder h3 { margin:10px 0 5px; }
+.folder h3 {margin:10px 0 5px;overflow-wrap:anywhere}
 .preview {
   display:grid;
   grid-template-columns:repeat(2,1fr);
@@ -86,7 +86,6 @@ main { max-width:1000px;margin:auto;padding:20px; }
   border-radius:6px;
 }
 .photo {
-  position:relative;
   background:var(--panel2);
   padding:6px;
   border-radius:10px;
@@ -104,31 +103,58 @@ main { max-width:1000px;margin:auto;padding:20px; }
   padding:8px;
   background:#8d285d;
 }
+.auth {max-width:400px;margin:60px auto}
+.status {color:#ff9dcc;min-height:22px}
+.empty {
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+}
+
+/* FULL SCREEN GALLERY */
 #viewer {
   position:fixed;
   inset:0;
-  background:#000e;
+  background:#050308;
+  z-index:100;
   display:flex;
+  flex-direction:column;
   align-items:center;
   justify-content:center;
-  z-index:20;
   padding:15px;
+  touch-action:pan-y;
 }
 #viewer img {
   max-width:100%;
-  max-height:85vh;
+  max-height:80vh;
   object-fit:contain;
+  user-select:none;
+  -webkit-user-drag:none;
 }
-#viewer button {
+.viewer-top {
   position:absolute;
-  top:15px;
-  right:15px;
+  top:0;
+  left:0;
+  right:0;
+  padding:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:2;
 }
-.auth {
-  max-width:400px;
-  margin:60px auto;
+.viewer-top button,.viewer-controls button {
+  background:#ffffff25;
+  border:1px solid #ffffff40;
 }
-.status { color:#ff9dcc;min-height:22px; }
+.viewer-controls {
+  position:absolute;
+  bottom:25px;
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  width:100%;
+}
+#counter {color:white}
 </style>
 </head>
 
@@ -149,68 +175,77 @@ main { max-width:1000px;margin:auto;padding:20px; }
 </section>
 
 <section id="appScreen" class="hidden">
-  <header>
-    <h2>NDS COLLECTIONS</h2>
-    <button onclick="logout()">Logout</button>
-  </header>
+<header>
+  <h2>NDS COLLECTIONS</h2>
+  <button onclick="logout()">Logout</button>
+</header>
 
-  <main>
-    <section class="panel">
-      <h2>My Collections</h2>
-      <p class="muted">Organize and manage your pictures.</p>
+<main>
+  <section class="panel">
+    <h2>My Collections</h2>
+    <p class="muted">Organize and manage your pictures.</p>
+    <div class="actions">
+      <button onclick="createFolder()">+ Create Folder</button>
+      <button onclick="openFolder('ALL PHOTOS')">ALL PHOTOS</button>
+    </div>
+  </section>
 
-      <div class="actions">
-        <button onclick="createFolder()">+ Create Folder</button>
-        <button onclick="openAllPhotos()">ALL PHOTOS</button>
-      </div>
-    </section>
+  <section id="folderScreen" class="panel">
+    <h2>My Folders</h2>
+    <div id="folderGrid" class="grid"></div>
+  </section>
 
-    <section id="folderScreen" class="panel">
-      <h2>My Folders</h2>
-      <div id="folderGrid" class="grid"></div>
-    </section>
+  <section id="photoScreen" class="panel hidden">
+    <div class="actions">
+      <button onclick="backFolders()">← Back</button>
+      <button onclick="document.getElementById('photoInput').click()">+ Add Pictures</button>
+      <button id="renameButton" onclick="renameFolder()">Rename</button>
+      <button id="deleteFolderButton" onclick="deleteFolder()">Delete Folder</button>
+    </div>
 
-    <section id="photoScreen" class="panel hidden">
-      <div class="actions">
-        <button onclick="backFolders()">← Back</button>
-        <button onclick="document.getElementById('photoInput').click()">+ Add Pictures</button>
-        <button id="renameButton" onclick="renameFolder()">Rename</button>
-        <button id="deleteFolderButton" onclick="deleteFolder()">Delete Folder</button>
-      </div>
+    <h2 id="currentTitle"></h2>
+    <p id="photoCount" class="muted"></p>
+    <p id="uploadStatus" class="status"></p>
 
-      <h2 id="currentTitle">ALL PHOTOS</h2>
-      <p id="photoCount" class="muted"></p>
-
-      <input id="photoInput" type="file" accept="image/*" multiple hidden>
-      <div id="photoGrid" class="grid"></div>
-    </section>
-  </main>
+    <input id="photoInput" type="file" accept="image/*" multiple hidden>
+    <div id="photoGrid" class="grid"></div>
+  </section>
+</main>
 </section>
 
-<div id="viewer" class="hidden" onclick="closeViewer()">
-  <button onclick="closeViewer()">Close ✕</button>
-  <img id="viewerImage" alt="Selected picture">
+<div id="viewer" class="hidden">
+  <div class="viewer-top">
+    <span id="counter">1 / 1</span>
+    <button onclick="closeViewer()">Close ✕</button>
+  </div>
+
+  <img id="viewerImage" alt="Gallery picture">
+
+  <div class="viewer-controls">
+    <button onclick="previousPhoto()">❮ Previous</button>
+    <button onclick="nextPhoto()">Next ❯</button>
+  </div>
 </div>
 
 <script type="module">
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
+ getAuth,
+ createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyDyGGjKRxHatnc8byOvWs41a8gUpkKF_Vk",
- authDomain: "log-ina.firebaseapp.com",
- projectId: "log-ina",
- storageBucket: "log-ina.firebasestorage.app",
- messagingSenderId: "714724728903",
- appId: "1:714724728903:web:eeebb09b0ff23889a05162"
+ apiKey:"AIzaSyDyGGjKRxHatnc8byOvWs41a8gUpkKF_Vk",
+ authDomain:"log-ina.firebaseapp.com",
+ projectId:"log-ina",
+ storageBucket:"log-ina.firebasestorage.app",
+ messagingSenderId:"714724728903",
+ appId:"1:714724728903:web:eeebb09b0ff23889a05162"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -218,325 +253,398 @@ const auth = getAuth(app);
 
 let currentUser = null;
 let currentFolder = "ALL PHOTOS";
-let database;
+let database = null;
+let galleryPhotos = [];
+let galleryIndex = 0;
+let touchStartX = 0;
+let saveQueue = Promise.resolve();
 
-const request = indexedDB.open("NDSCollectionsVault", 1);
+const request = indexedDB.open("NDSCollectionsVault",1);
 
 request.onupgradeneeded = event => {
-  const db = event.target.result;
+ const db = event.target.result;
+ if (!db.objectStoreNames.contains("users")) {
   db.createObjectStore("users");
+ }
 };
 
 request.onsuccess = event => {
-  database = event.target.result;
-  if (currentUser) loadData();
+ database = event.target.result;
+ if (currentUser) loadData();
 };
 
 request.onerror = () => alert("Unable to open local photo storage.");
 
-function transaction(mode="readonly") {
-  return database.transaction("users", mode).objectStore("users");
+function getData() {
+ return new Promise((resolve,reject) => {
+  const tx = database.transaction("users","readonly");
+  const req = tx.objectStore("users").get("user_"+currentUser.uid);
+
+  req.onsuccess = () => {
+   const data = req.result || {folders:{"ALL PHOTOS":[]}};
+
+   if (!data.folders) data.folders = {};
+   if (!data.folders["ALL PHOTOS"]) data.folders["ALL PHOTOS"] = [];
+
+   resolve(data);
+  };
+  req.onerror = reject;
+ });
 }
 
 function saveData(data) {
-  return new Promise((resolve,reject) => {
-    const tx = database.transaction("users","readwrite");
-    tx.objectStore("users").put(data,"user_"+currentUser.uid);
-    tx.oncomplete = resolve;
-    tx.onerror = reject;
-  });
-}
+ const uid = currentUser.uid;
 
-function getData() {
-  return new Promise((resolve,reject) => {
-    const tx = database.transaction("users","readonly");
-    const req = tx.objectStore("users").get("user_"+currentUser.uid);
-    req.onsuccess = () => resolve(req.result || {
-      folders: {"ALL PHOTOS":[]}
-    });
-    req.onerror = reject;
-  });
+ saveQueue = saveQueue.then(() => new Promise((resolve,reject) => {
+  if (!database) return reject(new Error("Storage unavailable"));
+
+  const tx = database.transaction("users","readwrite");
+  tx.objectStore("users").put(data,"user_"+uid);
+  tx.oncomplete = resolve;
+  tx.onerror = () => reject(tx.error);
+ }));
+
+ return saveQueue;
 }
 
 async function loadData() {
-  if (!database || !currentUser) return;
+ if (!database || !currentUser) return;
 
-  let data = await getData();
-
-  if (!data.folders) data.folders = {};
-  if (!data.folders["ALL PHOTOS"]) {
-    data.folders["ALL PHOTOS"] = [];
-    await saveData(data);
-  }
-
-  renderFolders(data);
+ const data = await getData();
+ await saveData(data);
+ renderFolders(data);
 }
 
 function renderFolders(data) {
-  const grid = document.getElementById("folderGrid");
-  grid.innerHTML = "";
+ const grid = document.getElementById("folderGrid");
+ grid.innerHTML = "";
 
-  Object.entries(data.folders).forEach(([name,photos]) => {
-    const card = document.createElement("div");
-    card.className = "folder";
+ Object.entries(data.folders).forEach(([name,photos]) => {
+  const card = document.createElement("div");
+  card.className = "folder";
 
-    const preview = document.createElement("div");
-    preview.className = "preview";
+  const preview = document.createElement("div");
+  preview.className = "preview";
 
-    photos.slice(0,4).forEach(photo => {
-      const img = document.createElement("img");
-      img.src = photo;
-      preview.appendChild(img);
-    });
-
-    const title = document.createElement("h3");
-    title.textContent = name;
-
-    const count = document.createElement("p");
-    count.className = "muted";
-    count.textContent = photos.length + " pictures";
-
-    card.append(preview,title,count);
-    card.onclick = () => openFolder(name);
-    grid.appendChild(card);
+  photos.slice(0,4).forEach(src => {
+   const img = document.createElement("img");
+   img.src = src;
+   preview.appendChild(img);
   });
+
+  const title = document.createElement("h3");
+  title.textContent = name;
+
+  const count = document.createElement("p");
+  count.className = "muted";
+  count.textContent = photos.length+" pictures";
+
+  card.append(preview,title,count);
+  card.onclick = () => openFolder(name);
+  grid.appendChild(card);
+ });
 }
 
 async function createFolder() {
-  const name = prompt("Enter folder name:");
-  if (!name || !name.trim()) return;
+ const name = prompt("Enter folder name:");
+ if (!name || !name.trim()) return;
 
-  const data = await getData();
-  const folderName = name.trim();
+ const folderName = name.trim();
+ const data = await getData();
 
-  if (data.folders[folderName]) {
-    alert("Folder already exists.");
-    return;
-  }
+ if (data.folders[folderName]) {
+  alert("Folder already exists.");
+  return;
+ }
 
-  data.folders[folderName] = [];
+ data.folders[folderName] = [];
+
+ // Show immediately, then save.
+ renderFolders(data);
+
+ try {
   await saveData(data);
-  renderFolders(data);
-}
-
-async function openAllPhotos() {
-  openFolder("ALL PHOTOS");
+ } catch(error) {
+  alert("Folder could not be saved.");
+ }
 }
 
 async function openFolder(name) {
-  currentFolder = name;
+ const data = await getData();
+ if (!data.folders[name]) return;
 
-  document.getElementById("folderScreen").classList.add("hidden");
-  document.getElementById("photoScreen").classList.remove("hidden");
+ currentFolder = name;
 
-  document.getElementById("currentTitle").textContent = name;
+ document.getElementById("folderScreen").classList.add("hidden");
+ document.getElementById("photoScreen").classList.remove("hidden");
+ document.getElementById("currentTitle").textContent = name;
 
-  const isAll = name === "ALL PHOTOS";
-  document.getElementById("renameButton").classList.toggle("hidden",isAll);
-  document.getElementById("deleteFolderButton").classList.toggle("hidden",isAll);
+ const isAll = name === "ALL PHOTOS";
+ document.getElementById("renameButton").classList.toggle("hidden",isAll);
+ document.getElementById("deleteFolderButton").classList.toggle("hidden",isAll);
 
-  renderPhotos();
+ renderPhotos(data);
 }
 
-async function renderPhotos() {
-  const data = await getData();
-  const photos = data.folders[currentFolder] || [];
-  const grid = document.getElementById("photoGrid");
+function renderPhotos(data) {
+ const photos = data.folders[currentFolder] || [];
+ const grid = document.getElementById("photoGrid");
 
-  grid.innerHTML = "";
-  document.getElementById("photoCount").textContent =
-    photos.length + " pictures";
+ grid.innerHTML = "";
+ document.getElementById("photoCount").textContent = photos.length+" pictures";
 
-  photos.forEach((src,index) => {
-    const card = document.createElement("div");
-    card.className = "photo";
+ if (!photos.length) {
+  grid.innerHTML = '<div class="empty">No pictures yet. Tap Add Pictures.</div>';
+  return;
+ }
 
-    const img = document.createElement("img");
-    img.src = src;
-    img.alt = "Collection picture";
-    img.onclick = () => showViewer(src);
+ photos.forEach((src,index) => {
+  const card = document.createElement("div");
+  card.className = "photo";
 
-    const del = document.createElement("button");
-    del.textContent = "Delete Picture";
-    del.onclick = () => removePhoto(index);
+  const img = document.createElement("img");
+  img.src = src;
+  img.loading = "lazy";
+  img.alt = "Collection picture";
+  img.onclick = () => openGallery(index);
 
-    card.append(img,del);
-    grid.appendChild(card);
-  });
+  const del = document.createElement("button");
+  del.textContent = "Delete Picture";
+  del.onclick = () => removePhoto(index);
+
+  card.append(img,del);
+  grid.appendChild(card);
+ });
+}
+
+function compressImage(file) {
+ return new Promise((resolve,reject) => {
+  const reader = new FileReader();
+
+  reader.onload = () => {
+   const img = new Image();
+
+   img.onload = () => {
+    const canvas = document.createElement("canvas");
+    const max = 1400;
+    const scale = Math.min(1,max/Math.max(img.width,img.height));
+
+    canvas.width = Math.round(img.width*scale);
+    canvas.height = Math.round(img.height*scale);
+
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL("image/jpeg",0.78));
+   };
+
+   img.onerror = reject;
+   img.src = reader.result;
+  };
+
+  reader.onerror = reject;
+  reader.readAsDataURL(file);
+ });
 }
 
 document.getElementById("photoInput").addEventListener("change",async event => {
-  const files = Array.from(event.target.files || []);
-  if (!files.length) return;
+ const files = Array.from(event.target.files || []);
+ event.target.value = "";
+ if (!files.length) return;
 
-  const data = await getData();
+ const status = document.getElementById("uploadStatus");
+ status.textContent = "Preparing pictures...";
 
-  for (const file of files) {
-    if (!file.type.startsWith("image/")) continue;
+ const data = await getData();
+ const folder = currentFolder;
+ let added = 0;
 
-    const compressed = await compressImage(file);
-    data.folders[currentFolder].push(compressed);
+ for (const file of files) {
+  if (!file.type.startsWith("image/")) continue;
 
-    // Every added image is also included in ALL PHOTOS.
-    if (currentFolder !== "ALL PHOTOS") {
-      data.folders["ALL PHOTOS"].push(compressed);
-    }
+  try {
+   const compressed = await compressImage(file);
+
+   data.folders[folder].push(compressed);
+
+   if (folder !== "ALL PHOTOS") {
+    data.folders["ALL PHOTOS"].push(compressed);
+   }
+
+   added++;
+
+   // Refresh display as each picture is ready.
+   if (currentFolder === folder) renderPhotos(data);
+   renderFolders(data);
+
+  } catch(error) {
+   console.error("Could not process picture:",error);
   }
+ }
 
+ try {
   await saveData(data);
-  event.target.value = "";
-  renderPhotos();
-  renderFolders(data);
+  status.textContent = added+" picture(s) saved.";
+ } catch(error) {
+  status.textContent = "Saving failed. Check device storage.";
+ }
 });
 
-function compressImage(file) {
-  return new Promise((resolve,reject) => {
-    const reader = new FileReader();
-
-    reader.onload = () => {
-      const img = new Image();
-
-      img.onload = () => {
-        const canvas = document.createElement("canvas");
-        const max = 1600;
-        const scale = Math.min(1,max / Math.max(img.width,img.height));
-
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img,0,0,canvas.width,canvas.height);
-
-        resolve(canvas.toDataURL("image/jpeg",0.82));
-      };
-
-      img.onerror = reject;
-      img.src = reader.result;
-    };
-
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
 async function removePhoto(index) {
-  const data = await getData();
-  const removed = data.folders[currentFolder][index];
+ const data = await getData();
+ const removed = data.folders[currentFolder][index];
 
-  data.folders[currentFolder].splice(index,1);
+ data.folders[currentFolder].splice(index,1);
 
-  // Remove the same image from ALL PHOTOS too.
-  if (currentFolder !== "ALL PHOTOS") {
-    const all = data.folders["ALL PHOTOS"];
-    const matchingIndex = all.indexOf(removed);
-    if (matchingIndex !== -1) all.splice(matchingIndex,1);
-  }
+ if (currentFolder !== "ALL PHOTOS") {
+  const all = data.folders["ALL PHOTOS"];
+  const matchingIndex = all.indexOf(removed);
+  if (matchingIndex !== -1) all.splice(matchingIndex,1);
+ }
 
-  await saveData(data);
-  renderPhotos();
-  renderFolders(data);
+ await saveData(data);
+ renderPhotos(data);
+ renderFolders(data);
 }
 
 async function renameFolder() {
-  if (currentFolder === "ALL PHOTOS") return;
+ if (currentFolder === "ALL PHOTOS") return;
 
-  const name = prompt("New folder name:",currentFolder);
-  if (!name || !name.trim()) return;
+ const name = prompt("New folder name:",currentFolder);
+ if (!name || !name.trim()) return;
 
-  const data = await getData();
-  const newName = name.trim();
+ const data = await getData();
+ const newName = name.trim();
 
-  if (data.folders[newName]) {
-    alert("That folder name already exists.");
-    return;
-  }
+ if (data.folders[newName]) {
+  alert("Folder already exists.");
+  return;
+ }
 
-  data.folders[newName] = data.folders[currentFolder];
-  delete data.folders[currentFolder];
+ data.folders[newName] = data.folders[currentFolder];
+ delete data.folders[currentFolder];
 
-  currentFolder = newName;
-  await saveData(data);
-  document.getElementById("currentTitle").textContent = newName;
-  renderPhotos();
-  renderFolders(data);
+ currentFolder = newName;
+ await saveData(data);
+
+ document.getElementById("currentTitle").textContent = newName;
+ renderPhotos(data);
+ renderFolders(data);
 }
 
 async function deleteFolder() {
-  if (currentFolder === "ALL PHOTOS") return;
-  if (!confirm("Delete this folder and its pictures?")) return;
+ if (currentFolder === "ALL PHOTOS") return;
+ if (!confirm("Delete this folder and its pictures?")) return;
 
-  const data = await getData();
-  delete data.folders[currentFolder];
+ const data = await getData();
+ delete data.folders[currentFolder];
 
-  await saveData(data);
-  backFolders();
-  renderFolders(data);
+ await saveData(data);
+ backFolders();
+ renderFolders(data);
 }
 
 function backFolders() {
-  document.getElementById("photoScreen").classList.add("hidden");
-  document.getElementById("folderScreen").classList.remove("hidden");
+ document.getElementById("photoScreen").classList.add("hidden");
+ document.getElementById("folderScreen").classList.remove("hidden");
 }
 
-function showViewer(src) {
-  document.getElementById("viewerImage").src = src;
-  document.getElementById("viewer").classList.remove("hidden");
+async function openGallery(index) {
+ const data = await getData();
+ galleryPhotos = data.folders[currentFolder] || [];
+
+ if (!galleryPhotos.length) return;
+
+ galleryIndex = index;
+ showGalleryPhoto();
+ document.getElementById("viewer").classList.remove("hidden");
+}
+
+function showGalleryPhoto() {
+ document.getElementById("viewerImage").src = galleryPhotos[galleryIndex];
+ document.getElementById("counter").textContent =
+  (galleryIndex+1)+" / "+galleryPhotos.length;
+}
+
+function nextPhoto() {
+ if (!galleryPhotos.length) return;
+ galleryIndex = (galleryIndex+1)%galleryPhotos.length;
+ showGalleryPhoto();
+}
+
+function previousPhoto() {
+ if (!galleryPhotos.length) return;
+ galleryIndex = (galleryIndex-1+galleryPhotos.length)%galleryPhotos.length;
+ showGalleryPhoto();
 }
 
 function closeViewer() {
-  document.getElementById("viewer").classList.add("hidden");
+ document.getElementById("viewer").classList.add("hidden");
 }
 
-async function login() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+const viewer = document.getElementById("viewer");
 
-  try {
-    await signInWithEmailAndPassword(auth,email,password);
-    document.getElementById("authMessage").textContent = "";
-  } catch(error) {
-    document.getElementById("authMessage").textContent = error.message;
-  }
+viewer.addEventListener("touchstart",event => {
+ touchStartX = event.changedTouches[0].screenX;
+},{passive:true});
+
+viewer.addEventListener("touchend",event => {
+ const distance = event.changedTouches[0].screenX-touchStartX;
+
+ if (Math.abs(distance)>45) {
+  if (distance<0) nextPhoto();
+  else previousPhoto();
+ }
+},{passive:true});
+
+async function login() {
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ try {
+  await signInWithEmailAndPassword(auth,email,password);
+  document.getElementById("authMessage").textContent = "";
+ } catch(error) {
+  document.getElementById("authMessage").textContent = error.message;
+ }
 }
 
 async function register() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
 
-  try {
-    await createUserWithEmailAndPassword(auth,email,password);
-    document.getElementById("authMessage").textContent = "";
-  } catch(error) {
-    document.getElementById("authMessage").textContent = error.message;
-  }
+ try {
+  await createUserWithEmailAndPassword(auth,email,password);
+  document.getElementById("authMessage").textContent = "";
+ } catch(error) {
+  document.getElementById("authMessage").textContent = error.message;
+ }
 }
 
 async function logout() {
-  await signOut(auth);
+ await signOut(auth);
 }
 
 onAuthStateChanged(auth,user => {
-  currentUser = user;
+ currentUser = user;
 
-  document.getElementById("authScreen").classList.toggle("hidden",!!user);
-  document.getElementById("appScreen").classList.toggle("hidden",!user);
+ document.getElementById("authScreen").classList.toggle("hidden",!!user);
+ document.getElementById("appScreen").classList.toggle("hidden",!user);
 
-  if (user) {
-    if (database) loadData();
-  } else {
-    document.getElementById("photoScreen").classList.add("hidden");
-    document.getElementById("folderScreen").classList.remove("hidden");
-  }
+ if (user) {
+  if (database) loadData();
+ } else {
+  document.getElementById("photoScreen").classList.add("hidden");
+  document.getElementById("folderScreen").classList.remove("hidden");
+  closeViewer();
+ }
 });
 
-// Make functions available to HTML buttons.
 Object.assign(window,{
-  login,register,logout,
-  createFolder,openAllPhotos,
-  openFolder,backFolders,
-  renameFolder,deleteFolder,
-  removePhoto,showViewer,closeViewer
+ login,register,logout,
+ createFolder,openFolder,
+ renameFolder,deleteFolder,
+ backFolders,removePhoto,
+ nextPhoto,previousPhoto,closeViewer
 });
 </script>
 </body>
-</html>
+      </html>
